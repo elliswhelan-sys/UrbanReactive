@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BigChange | Built for Urban Reactive Ltd</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --ink:#0a1628;--blue:#1d6ff0;--blue-mid:#7ab3f5;--amber:#f59e0b;
+  --surface:rgba(255,255,255,0.045);--border:rgba(255,255,255,0.08);
+  --muted:rgba(255,255,255,0.48);--soft:rgba(255,255,255,0.72);--white:#fff;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--ink);color:var(--white);line-height:1.65;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 80% 50% at 50% -5%,rgba(29,111,240,0.1) 0%,transparent 65%);pointer-events:none;z-index:0;}
+
+nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 2.5rem;border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(10,22,40,0.94);backdrop-filter:blur(14px);z-index:100;}
+.logo-wrap{display:flex;align-items:center;gap:0.65rem;}
+.logo-box{width:34px;height:34px;border-radius:7px;background:var(--blue);display:flex;align-items:center;justify-content:center;}
+.logo-text{font-size:1.2rem;font-weight:800;color:var(--white);}
+.nav-tag{font-size:0.72rem;color:var(--muted);}
+.nav-cta{background:var(--blue);color:#fff;padding:0.48rem 1.3rem;border-radius:6px;font-size:0.83rem;font-weight:700;text-decoration:none;}
+
+.hero{position:relative;padding:5.5rem 2rem 4rem;text-align:center;z-index:1;}
+.hero-label{display:inline-flex;font-size:0.72rem;font-weight:700;letter-spacing:0.12em;color:var(--blue-mid);background:rgba(29,111,240,0.1);border:1px solid rgba(29,111,240,0.28);padding:0.28rem 1rem;border-radius:20px;margin-bottom:1.7rem;text-transform:uppercase;}
+.hero h1{font-size:clamp(2rem,5vw,3.3rem);font-weight:800;line-height:1.1;color:var(--white);margin-bottom:1.2rem;letter-spacing:-0.04em;}
+.hero h1 em{font-style:normal;color:var(--blue-mid);}
+.hero p{font-size:1.05rem;color:var(--soft);max-width:640px;margin:0 auto 2.5rem;line-height:1.7;}
+.hero-btns{display:flex;gap:0.9rem;justify-content:center;flex-wrap:wrap;}
+.btn-primary{background:var(--blue);color:#fff;padding:0.78rem 1.9rem;border-radius:8px;font-size:0.92rem;font-weight:700;text-decoration:none;}
+.btn-secondary{border:1.5px solid rgba(255,255,255,0.22);color:var(--white);padding:0.78rem 1.9rem;border-radius:8px;font-size:0.92rem;font-weight:600;text-decoration:none;}
+
+.luke-banner{background:rgba(29,111,240,0.1);border:1px solid rgba(29,111,240,0.28);border-radius:12px;padding:1.2rem 1.5rem;max-width:860px;margin:0 auto;display:flex;align-items:flex-start;gap:1rem;font-size:0.88rem;color:var(--soft);line-height:1.65;}
+.luke-banner strong{color:#7ab3f5;}
+
+.stats-banner{background:rgba(29,111,240,0.1);border-top:1px solid rgba(29,111,240,0.25);border-bottom:1px solid rgba(29,111,240,0.25);padding:2rem;position:relative;z-index:1;}
+.stats-inner{max-width:920px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1.5rem;text-align:center;}
+.stat-num{font-size:2.3rem;font-weight:800;color:var(--blue-mid);line-height:1;}
+.stat-label{font-size:0.78rem;color:var(--muted);margin-top:0.3rem;}
+
+section{padding:4.5rem 2rem;position:relative;z-index:1;}
+.si{max-width:980px;margin:0 auto;}
+.stag{font-size:0.7rem;font-weight:700;letter-spacing:0.14em;color:var(--blue-mid);text-transform:uppercase;margin-bottom:0.5rem;}
+.sh{font-size:clamp(1.5rem,3vw,2.1rem);font-weight:800;color:var(--white);margin-bottom:0.75rem;letter-spacing:-0.03em;line-height:1.15;}
+.ss{font-size:0.95rem;color:var(--muted);max-width:580px;margin-bottom:2.5rem;line-height:1.7;}
+hr.div{border:none;border-top:1px solid var(--border);}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1.8rem;}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.4rem;}
+@media(max-width:680px){.grid2,.grid3{grid-template-columns:1fr;}}
+
+.pain-card{background:rgba(239,68,68,0.06);border:1px solid rgba(239,68,68,0.18);border-radius:12px;padding:1.3rem 1.5rem;}
+.pain-card h3{font-size:0.88rem;font-weight:700;color:#fca5a5;margin-bottom:0.4rem;}
+.pain-card p{font-size:0.84rem;color:var(--soft);line-height:1.6;}
+.pain-quote{font-style:italic;color:var(--muted);font-size:0.8rem;margin-top:0.65rem;border-left:2px solid rgba(239,68,68,0.3);padding-left:0.7rem;line-height:1.55;}
+
+.ps-col h3{font-size:0.9rem;font-weight:700;margin-bottom:1rem;padding-bottom:0.5rem;border-bottom:1px solid;}
+.ps-col.problem h3{color:#fca5a5;border-color:rgba(252,165,165,0.22);}
+.ps-col.solution h3{color:#86efac;border-color:rgba(134,239,172,0.22);}
+.ps-item{display:flex;align-items:flex-start;gap:0.65rem;margin-bottom:0.8rem;font-size:0.86rem;color:var(--soft);line-height:1.55;}
+.ps-icon{width:17px;height:17px;flex-shrink:0;margin-top:2px;}
+
+.benefit-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.4rem 1.5rem;transition:border-color 0.2s,background 0.2s;}
+.benefit-card:hover{background:rgba(29,111,240,0.09);border-color:rgba(29,111,240,0.3);}
+.benefit-icon{width:36px;height:36px;background:rgba(29,111,240,0.15);border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:0.9rem;}
+.benefit-card h3{font-size:0.91rem;font-weight:700;color:var(--white);margin-bottom:0.35rem;}
+.benefit-card p{font-size:0.83rem;color:var(--muted);line-height:1.6;}
+
+/* team structure */
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;max-width:820px;}
+.team-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.1rem 1.3rem;text-align:center;}
+.team-card.highlight{background:rgba(29,111,240,0.1);border-color:rgba(29,111,240,0.3);}
+.team-role{font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--blue-mid);margin-bottom:0.3rem;}
+.team-name{font-size:0.88rem;font-weight:700;color:var(--white);margin-bottom:0.2rem;}
+.team-licence{font-size:0.78rem;color:var(--muted);}
+
+.wheel-detail{width:100%;max-width:700px;min-height:110px;border-radius:12px;padding:1.25rem 1.5rem;border:1.5px solid rgba(255,255,255,0.09);background:rgba(255,255,255,0.04);transition:border-color 0.2s;}
+.wheel-detail h3{font-size:0.98rem;font-weight:700;margin-bottom:0.4rem;color:var(--blue-mid);}
+.wheel-detail p{font-size:0.87rem;line-height:1.65;color:var(--soft);margin:0;}
+.wheel-detail ul{margin:0.5rem 0 0 1rem;padding:0;font-size:0.84rem;color:var(--soft);line-height:1.75;}
+
+/* ai features */
+.ai-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.2rem;max-width:860px;}
+.ai-card{background:rgba(124,58,237,0.08);border:1px solid rgba(124,58,237,0.25);border-radius:12px;padding:1.3rem 1.4rem;}
+.ai-card h3{font-size:0.88rem;font-weight:700;color:#c4b5fd;margin-bottom:0.35rem;}
+.ai-card p{font-size:0.83rem;color:var(--muted);line-height:1.6;}
+.ai-badge{display:inline-flex;font-size:0.68rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#c4b5fd;background:rgba(124,58,237,0.15);border:1px solid rgba(124,58,237,0.3);padding:0.2rem 0.65rem;border-radius:4px;margin-bottom:0.4rem;}
+
+.testi-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.4rem 1.5rem;}
+.testi-quote{font-size:0.89rem;color:var(--soft);line-height:1.65;font-style:italic;margin-bottom:0.9rem;}
+.testi-author{font-size:0.79rem;font-weight:700;color:var(--blue-mid);}
+.testi-role{font-size:0.77rem;color:var(--muted);}
+.stars{color:var(--amber);font-size:0.84rem;margin-bottom:0.75rem;}
+
+.pricing-card{background:rgba(29,111,240,0.08);border:1.5px solid rgba(29,111,240,0.3);border-radius:14px;padding:2rem 2.2rem;max-width:740px;}
+.price-breakdown{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin:1.3rem 0 1.1rem;}
+.price-row{display:flex;justify-content:space-between;align-items:center;padding:0.65rem 1rem;border-bottom:1px solid rgba(255,255,255,0.05);font-size:0.85rem;color:var(--muted);}
+.price-row:last-of-type{border-bottom:none;}
+.price-val{font-weight:700;color:var(--blue-mid);}
+.price-free{font-weight:700;color:#86efac;}
+.price-total{background:var(--blue);border-radius:10px;padding:1rem 1.4rem;display:flex;justify-content:space-between;align-items:center;font-weight:700;color:#fff;}
+.price-total .total-num{font-size:1.5rem;font-weight:800;}
+.price-note{font-size:0.77rem;color:rgba(255,255,255,0.35);margin-top:0.75rem;line-height:1.55;}
+
+.calc-row{display:flex;align-items:center;gap:1rem;margin-bottom:1.2rem;flex-wrap:wrap;}
+.calc-row label{font-size:0.84rem;color:var(--soft);min-width:220px;}
+.calc-row input[type=range]{flex:1;min-width:120px;accent-color:var(--blue);}
+.calc-val{font-size:0.88rem;font-weight:700;color:var(--blue-mid);min-width:60px;text-align:right;}
+
+.cta-section{background:linear-gradient(135deg,#0f2d6b 0%,#1d6ff0 100%);text-align:center;}
+.cta-section h2{font-size:clamp(1.5rem,3vw,2.1rem);font-weight:800;color:#fff;margin-bottom:0.75rem;}
+.cta-section p{color:rgba(255,255,255,0.75);font-size:1rem;margin-bottom:2rem;max-width:600px;margin-left:auto;margin-right:auto;}
+.btn-white{background:#fff;color:var(--blue);padding:0.8rem 2rem;border-radius:8px;font-size:0.92rem;font-weight:700;text-decoration:none;display:inline-block;}
+.play-btn{display:inline-flex;align-items:center;gap:0.75rem;background:var(--blue);color:#fff;padding:0.85rem 1.9rem;border-radius:8px;font-size:0.92rem;font-weight:700;text-decoration:none;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo-wrap">
+    <div class="logo-box"><svg width="20" height="20" viewBox="0 0 22 22" fill="none"><rect x="2" y="2" width="18" height="18" rx="1" fill="white"/><rect x="7" y="7" width="8" height="8" rx="0.5" fill="#1d6ff0"/><rect x="12" y="7" width="3" height="3" fill="white"/></svg></div>
+    <span class="logo-text">BigChange</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:1rem;">
+    <span class="nav-tag">Prepared for Urban Reactive Ltd</span>
+    <a href="#cta" class="nav-cta">Book a follow-up</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <span class="hero-label">Drainage · Reactive · Groundworks · Commercial — Chester</span>
+  <h1>BigChange <em>×</em> Urban Reactive Ltd</h1>
+  <p>The infrastructure Urban Reactive needs to grow without growing dependent on Luke. Traceability for Chester Zoo and Chester University. Branded job cards with GPS-stamped photos. AI-corrected engineer notes. QuickBooks export. And a system that runs the day-to-day when Luke's not in the room.</p>
+  <div class="hero-btns">
+    <a href="#cta" class="btn-primary">Book the follow-up with Edan</a>
+    <a href="#recording" class="btn-secondary">Watch our call back</a>
+  </div>
+</div>
+
+<div class="stats-banner">
+  <div class="stats-inner">
+    <div><div class="stat-num">7</div><div class="stat-label">Engineers — commercial, reactive, groundworks</div></div>
+    <div><div class="stat-num">4</div><div class="stat-label">Licences needed — teams + Luke's dual</div></div>
+    <div><div class="stat-num">20+</div><div class="stat-label">Years — Chester Zoo, Chester University retained</div></div>
+    <div><div class="stat-num">Single</div><div class="stat-label">Source of truth — everything less dependent on Luke</div></div>
+  </div>
+</div>
+
+<!-- CORE FRAMING BANNER -->
+<section style="padding:2.5rem 2rem;">
+  <div class="si">
+    <div class="luke-banner">
+      <span style="font-size:1.4rem;flex-shrink:0;margin-top:0.1rem;">🎯</span>
+      <span><strong>"If I disappear for a week, everything stops."</strong> Luke said it directly. Urban Reactive runs on Luke — from the VAT return to someone ringing about a blocked drain. The goal isn't just efficiency. It's building the infrastructure so the business can operate without him being the focal point of every decision, every call, every job allocation. BigChange is that infrastructure.</span>
+    </div>
+  </div>
+</section>
+
+<!-- PAIN POINTS -->
+<section style="padding-top:1rem;">
+  <div class="si">
+    <div class="stag">What the call covered</div>
+    <h2 class="sh">What Urban Reactive needs a system to do</h2>
+    <p class="ss">Luke described exactly where the gaps are. Here's how BigChange closes each one.</p>
+    <div class="grid3">
+      <div class="pain-card">
+        <h3>No traceability — big clients need it, you don't have it</h3>
+        <p>Chester Zoo, Chester University — long-term commercial clients who are used to working with organisations that can show what engineer was on site, at what time, what they did, and a signed job card to prove it. A paper job sheet or a WhatsApp message isn't that. BigChange produces a branded, timestamped, signed job record automatically from the engineer's phone on site.</p>
+        <p class="pain-quote">"A lot of big clients want to see what engineer, what time they clocked in, what they've done — that timeline of everything." — Luke.</p>
+      </div>
+      <div class="pain-card">
+        <h3>WhatsApp and paper — everything lives in one person's head</h3>
+        <p>Jobs come in, get allocated via WhatsApp, some are on paper sheets, some are managed by memory. There's no single place where all jobs, all clients, all history, and all outstanding invoices sit together. If Luke's not available, the system stops because the system is Luke. BigChange is the single source of truth anyone in the business can operate.</p>
+        <p class="pain-quote">"You put in the information at point A and it filters self-populating through all the rest of it... back through into the office." — Luke.</p>
+      </div>
+      <div class="pain-card">
+        <h3>Engineer notes returned illegible or unprofessional</h3>
+        <p>Engineers fill out job notes in the field. What comes back is riddled with spelling errors, unclear abbreviations, and language that isn't suitable to send to a commercial client. Someone in the office has to correct it before it goes out. BigChange's Jobscribe feature rewrites engineer notes automatically — grammatically correct, professional, ready to send without touching them.</p>
+        <p class="pain-quote">"You get paperwork back from your lads and you're like, Jesus, what's that supposed to mean?" — Luke.</p>
+      </div>
+      <div class="pain-card">
+        <h3>QuickBooks — needs to stay, but needs to connect</h3>
+        <p>QuickBooks is the financial backbone — not going anywhere, and Luke doesn't want it hooked up to something that could corrupt his data. BigChange has a clean one-way export to QuickBooks: raise the invoice in BigChange, export as a QuickBooks-formatted CSV, import in two clicks. The financials stay clean and QuickBooks stays as the system of record.</p>
+        <p class="pain-quote">"Your financials are your financials, so you don't want too much stuff hooked up to it that can corrupt your data." — Luke.</p>
+      </div>
+      <div class="pain-card">
+        <h3>No proof of work for tender bids</h3>
+        <p>When Urban Reactive bids for new commercial contracts, having a system like BigChange behind you changes the pitch. Clients requiring a structured job management system — documented visits, GPS-stamped photos, signed job cards — can't award the work to someone on WhatsApp and paper sheets. BigChange has won contracts for clients. Luke called it traceability.</p>
+        <p class="pain-quote">"We are a tender winning software... some contracts require a system like BigChange." — Edan.</p>
+      </div>
+      <div class="pain-card">
+        <h3>Rates not consistent — per-client pricing a manual headache</h3>
+        <p>Jetting is hourly. Emergency domestic callouts are fixed price. Groundworks are quoted lump sum. Different rates for different clients, different job types, different time-of-day premiums. BigChange stores per-client rate schedules — when a job is created for a specific client, the right rates apply automatically. No looking up, no quoting from memory.</p>
+        <p class="pain-quote">"Obviously we have set rates for jetting... commercial jetting is an hourly rate... groundworks is priced quoted as a lump sum." — Luke.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- WHEEL -->
+<section style="background:rgba(255,255,255,0.015);">
+  <div class="si">
+    <div class="stag">The platform</div>
+    <h2 class="sh">BigChange × Urban Reactive — every area connected</h2>
+    <p class="ss">Click any segment to explore how BigChange handles each part of the Urban Reactive operation.</p>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:2rem;padding:1rem 0;">
+      <svg id="wheel" viewBox="0 0 420 420" width="340" height="340" style="display:block;cursor:pointer;flex-shrink:0;">
+        <defs><filter id="glow" x="-15%" y="-15%" width="130%" height="130%"><feDropShadow dx="0" dy="0" stdDeviation="7" flood-color="rgba(122,179,245,0.55)"/></filter></defs>
+      </svg>
+      <div class="wheel-detail" id="wdetail">
+        <h3 id="wt">Click a segment to explore</h3>
+        <p id="wb">BigChange replaces WhatsApp and paper for Urban Reactive — branded job cards with GPS-stamped photos, traceability for Chester Zoo and Chester University, Jobscribe AI note correction, per-client rate schedules, QuickBooks export, vehicle tracking, and a single source of truth that runs whether Luke is in the room or not.</p>
+      </div>
+      <p style="font-size:0.76rem;color:rgba(255,255,255,0.27);margin:0;">8 core areas · click to highlight</p>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- BEFORE/AFTER -->
+<section>
+  <div class="si">
+    <div class="stag">Before and after</div>
+    <h2 class="sh">From WhatsApp allocation and paper job sheets to one connected system.</h2>
+    <p class="ss">Here's what changes for Luke and the team when BigChange replaces the current setup.</p>
+    <div class="grid2">
+      <div class="ps-col problem">
+        <h3>❌ Right now</h3>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(252,165,165,0.4)" stroke-width="1.5"/><path d="M7 7l6 6M13 7l-6 6" stroke="#fca5a5" stroke-width="1.5" stroke-linecap="round"/></svg>Jobs allocated via WhatsApp — no audit trail, no history</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(252,165,165,0.4)" stroke-width="1.5"/><path d="M7 7l6 6M13 7l-6 6" stroke="#fca5a5" stroke-width="1.5" stroke-linecap="round"/></svg>Paper job sheets returned illegible, needing office correction</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(252,165,165,0.4)" stroke-width="1.5"/><path d="M7 7l6 6M13 7l-6 6" stroke="#fca5a5" stroke-width="1.5" stroke-linecap="round"/></svg>No proof-of-work document for Chester Zoo, Chester University</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(252,165,165,0.4)" stroke-width="1.5"/><path d="M7 7l6 6M13 7l-6 6" stroke="#fca5a5" stroke-width="1.5" stroke-linecap="round"/></svg>QuickBooks sits separate — financials manually managed</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(252,165,165,0.4)" stroke-width="1.5"/><path d="M7 7l6 6M13 7l-6 6" stroke="#fca5a5" stroke-width="1.5" stroke-linecap="round"/></svg>Everything stops when Luke is unavailable</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(252,165,165,0.4)" stroke-width="1.5"/><path d="M7 7l6 6M13 7l-6 6" stroke="#fca5a5" stroke-width="1.5" stroke-linecap="round"/></svg>Rates looked up manually — per-client pricing from memory</div>
+      </div>
+      <div class="ps-col solution">
+        <h3>✓ With BigChange</h3>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(134,239,172,0.4)" stroke-width="1.5"/><path d="M6 10l3 3 5-5" stroke="#86efac" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Jobs scheduled in CRM — full history, full audit trail per site</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(134,239,172,0.4)" stroke-width="1.5"/><path d="M6 10l3 3 5-5" stroke="#86efac" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Jobscribe rewrites engineer notes automatically — professional, no office correction</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(134,239,172,0.4)" stroke-width="1.5"/><path d="M6 10l3 3 5-5" stroke="#86efac" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Branded job card with GPS photos and sign-off sent automatically</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(134,239,172,0.4)" stroke-width="1.5"/><path d="M6 10l3 3 5-5" stroke="#86efac" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>QuickBooks CSV export — two clicks, clean, no data risk</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(134,239,172,0.4)" stroke-width="1.5"/><path d="M6 10l3 3 5-5" stroke="#86efac" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Anyone trained on BigChange can run the day-to-day independently</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(134,239,172,0.4)" stroke-width="1.5"/><path d="M6 10l3 3 5-5" stroke="#86efac" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Per-client rate schedules stored — right rates auto-apply on every job</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- FEATURES -->
+<section style="background:rgba(255,255,255,0.015);">
+  <div class="si">
+    <div class="stag">Built for Urban Reactive</div>
+    <h2 class="sh">Features that matter most for Luke and the team</h2>
+    <p class="ss">Everything covered in the call with Edan — here's what BigChange does day to day.</p>
+    <div class="grid3">
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="#7ab3f5" stroke-width="1.8"/><path d="M14 2v6h6M16 13H8M16 17H8" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <h3>Branded job cards — sent before the van leaves site</h3>
+        <p>Engineer completes the worksheet on their phone. Before and after photos, GPS-stamped to the second. Risk assessment signed and timestamped. Customer sign-off on device, QR code, or e-signature link. Job card auto-populates a branded template — Urban Reactive logo, your colours, your layout. Sent to Chester Zoo or Chester University before the engineer even gets in the van.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 1 1 7.072 0l-.548.547A3.374 3.374 0 0 0 14 18.469V19a2 2 0 1 1-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Jobscribe — AI note correction, no office editing</h3>
+        <p>Engineer types their notes in the field — wrong spellings, abbreviated shorthand, unprofessional language. Jobscribe rewrites it automatically into grammatically correct, professional prose before it goes anywhere near the client. The office stops spending time correcting paperwork. What leaves BigChange looks like it was written by someone who cared.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round"/><path d="M9 12l2 2 4-4" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Forced RAMs and compliance — before work starts</h3>
+        <p>Engineers cannot start the job until the risk assessment is completed and signed — timestamped to the second. Working at heights, confined space, commercial site requirements — all enforced before the job card opens. On commercial sites like Chester Zoo, this closes a compliance gap that currently relies entirely on trust and paper.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="#7ab3f5" stroke-width="1.8"/><circle cx="9" cy="7" r="4" stroke="#7ab3f5" stroke-width="1.8"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="#7ab3f5" stroke-width="1.8"/></svg></div>
+        <h3>Team grouping — commercial, reactive, groundworks</h3>
+        <p>Three distinct work types, three distinct scheduling views. Commercial crew of two on one licence. Two reactive singles on individual licences. Groundworks team of three on one licence. Filter the diary by team to see only who you need to see. Allocate jobs to the right team without scrolling through everyone. Luke's dual licence covers him in the field and the office on one cost.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M18 20V10M12 20V4M6 20v-6" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <h3>Per-client rate schedules — auto-applied on every job</h3>
+        <p>Jetting hourly for commercial. Fixed-price emergency domestic. Groundworks quoted lump sum. Different rates per client stored against their CRM record. When a job is created for Chester Zoo, Chester Zoo's rates apply automatically. When it's an emergency callout, the emergency rate fires. No looking up, no quoting from memory, no under-charging because someone forgot.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>QuickBooks export — two clicks, no data risk</h3>
+        <p>BigChange raises the invoice. When ready to export, select QuickBooks format and BigChange generates a pre-formatted CSV that imports directly into QuickBooks in two clicks. Same reference codes, same line items. QuickBooks stays as the system of record. No live API integration that could cause data issues — just a clean, controlled export when you want it.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" stroke="#7ab3f5" stroke-width="1.8"/><circle cx="12" cy="10" r="3" stroke="#7ab3f5" stroke-width="1.8"/></svg></div>
+        <h3>Vehicle tracking — included, geofenced time on site</h3>
+        <p>Hardwired tracking included as standard. Live locations, journey history, driving data. But more usefully: geofencing means engineers' time on site starts automatically when the van enters the site boundary — accurate billing data without relying on anyone pressing start. Their clock-in time is the geofence entry, not a guess.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>ETA alerts — DPD-style, automated on route</h3>
+        <p>As the reactive engineer drives to the job and reaches a set distance from site, BigChange fires an automatic message to the client contact — real-time ETA based on Google Maps. No office call needed. No engineer underestimating journey time. Chester Zoo, Chester University, commercial site managers — all get accurate arrival notices without anyone in the office sending them.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="#7ab3f5" stroke-width="1.8"/></svg></div>
+        <h3>Single source of truth — anyone can run it</h3>
+        <p>When Luke hires an office manager — the plan he described — they log in to BigChange, see all jobs, all clients, all history, all outstanding invoices. They schedule the reactive callout. They generate the quote. They send the job card. They don't need Luke to be in the room to do any of it. BigChange is the system they operate. Luke stops being the system.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- TEAM STRUCTURE -->
+<section>
+  <div class="si">
+    <div class="stag">Your licence structure</div>
+    <h2 class="sh">Four licences. Seven engineers. Luke covered on one.</h2>
+    <p class="ss">Edan worked through the team structure on the call. Here's how it maps to BigChange licences — with Luke on a dual licence at no extra cost.</p>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-role">Commercial crew</div>
+        <div class="team-name">2 engineers together</div>
+        <div class="team-licence">1 team licence</div>
+      </div>
+      <div class="team-card">
+        <div class="team-role">Reactive — van 1</div>
+        <div class="team-name">Single engineer</div>
+        <div class="team-licence">1 field licence</div>
+      </div>
+      <div class="team-card">
+        <div class="team-role">Reactive — van 2</div>
+        <div class="team-name">Single engineer</div>
+        <div class="team-licence">1 field licence</div>
+      </div>
+      <div class="team-card">
+        <div class="team-role">Groundworks crew</div>
+        <div class="team-name">3 engineers together</div>
+        <div class="team-licence">1 team licence</div>
+      </div>
+      <div class="team-card highlight">
+        <div class="team-role">Luke — dual licence</div>
+        <div class="team-name">Field + back office</div>
+        <div class="team-licence">2 licences, 1 cost</div>
+      </div>
+    </div>
+    <p style="margin-top:1.2rem;font-size:0.82rem;color:var(--muted);">Total: 4–5 paid licences + Luke's dual. Edan is preparing the exact quote — follow up to confirm numbers.</p>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- AI / LIGHTNING SECTION -->
+<section style="background:rgba(255,255,255,0.015);">
+  <div class="si">
+    <div class="stag">BigChange Lightning — the AI layer</div>
+    <h2 class="sh">The features Edan showed from the new Lightning bundle.</h2>
+    <p class="ss">Launched alongside this demo. Luke used ChatGPT already — he understood immediately. Here's what BigChange Lightning does inside the system.</p>
+    <div class="ai-grid">
+      <div class="ai-card">
+        <div class="ai-badge">Jobscribe</div>
+        <h3>Engineer notes — rewritten automatically</h3>
+        <p>Takes whatever the engineer typed on site — misspellings, shorthand, anything — and rewrites it into grammatically correct, professional language before it reaches the client or the office. Luke's reaction: "Jesus, what's that supposed to mean?" — Jobscribe is the answer to that problem.</p>
+      </div>
+      <div class="ai-card">
+        <div class="ai-badge">Just Ask</div>
+        <h3>Ask BigChange anything — instant reports</h3>
+        <p>"Show me all jobs at Chester Zoo this year." "Which reactive jobs had the highest margin?" "What's overdue and by how many days?" Type any question in plain English, get the report instantly from your own data. Luke already uses ChatGPT for business analysis — Just Ask does the same thing but from inside BigChange's live data.</p>
+      </div>
+      <div class="ai-card">
+        <div class="ai-badge">Job Ready</div>
+        <h3>Site prep brief — auto-generated before every job</h3>
+        <p>Before an engineer arrives at a site, BigChange generates a preparation brief: previous jobs done there, any known issues, access codes, notes from the last visit. Designed to improve first-time fix rate and reduce the back-and-forth calls from engineers on the way to a job they don't know well.</p>
+      </div>
+      <div class="ai-card">
+        <div class="ai-badge">Digital Worker</div>
+        <h3>Formatted client documents — without anyone producing them</h3>
+        <p>Once the job is done, BigChange automatically produces a formatted, client-facing document — job details, photos, timestamps, engineer sign-off. Sent straight to the client without anyone in the office having to produce it. Luke described this as the goal: input at point A, filter through to the end automatically.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- PRICING -->
+<section>
+  <div class="si">
+    <div class="stag">Pricing</div>
+    <h2 class="sh">What BigChange costs for Urban Reactive — interactive estimate</h2>
+    <p class="ss">Edan was preparing the exact quote at the end of the call. Use the sliders below to build your own estimate while you wait for the confirmed numbers.</p>
+    <div class="pricing-card">
+      <h3 style="font-size:1rem;font-weight:700;color:var(--white);margin-bottom:1rem;">Urban Reactive Ltd — estimated pricing</h3>
+      <div class="calc-row"><label style="color:var(--soft);min-width:220px;font-size:0.84rem;">Field licences (team or individual, £45/licence)</label><input type="range" min="3" max="8" value="4" step="1" id="p-eng" oninput="pCalc()" style="flex:1;min-width:100px;accent-color:var(--blue);"><span class="calc-val" id="p-eng-out">4</span></div>
+      <div class="price-breakdown">
+        <div class="price-row"><span id="p-eng-label">4 field licences @ £45</span><span class="price-val" id="p-eng-cost">£180/mo</span></div>
+        <div class="price-row"><span>Luke — dual licence (field + back office)</span><span class="price-free">1 free</span></div>
+        <div class="price-row"><span>Vehicle tracking (hardwired — all vans)</span><span class="price-free">Included</span></div>
+        <div class="price-row"><span>QuickBooks CSV export</span><span class="price-free">Included</span></div>
+        <div class="price-row"><span>Lightning bundle (Jobscribe, Just Ask, Job Ready)</span><span class="price-free">Included</span></div>
+        <div class="price-row"><span>Onboarding manager + 24/7 UK support (12 months)</span><span class="price-val">£100/mo</span></div>
+      </div>
+      <div class="price-total"><span>Estimated total (excl. VAT)</span><span class="total-num" id="p-total">~£280/mo</span></div>
+      <p class="price-note">Edan is preparing the exact quote — confirmed figures to follow. Field licences work per team or per individual (a 2-person commercial crew shares one licence). Luke's dual licence is one paid licence covering both field app and full back-office access. List price is £79.95/user — Edan will confirm the actual discounted rate in the follow-up. Prices exclude VAT.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<section id="recording" style="background:rgba(255,255,255,0.015);">
+  <div class="si" style="text-align:center;max-width:680px;">
+    <div class="stag">Your call with Edan</div>
+    <h2 class="sh">Watch back our full conversation</h2>
+    <p class="ss" style="margin:0 auto 2rem;">Share this with anyone you're considering bringing into the business. Everything covered — traceability for commercial clients, Jobscribe, Just Ask, QuickBooks export, team structure, and pricing.</p>
+    <a href="#" class="play-btn" style="opacity:0.5;cursor:default;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#fff" stroke-width="1.8"/><path d="M10 8l6 4-6 4V8z" fill="#fff"/></svg>
+      Recording link coming soon
+    </a>
+    <p style="margin-top:0.9rem;font-size:0.77rem;color:rgba(255,255,255,0.3);">Edan will share the link via email · Opens in a new tab</p>
+  </div>
+</section>
+
+<hr class="div">
+
+<section>
+  <div class="si">
+    <div class="stag">From drainage and reactive businesses</div>
+    <h2 class="sh">What commercial drainage and reactive service businesses say</h2>
+    <div class="grid3">
+      <div class="testi-card"><div class="stars">★★★★★</div><p class="testi-quote">"Chester Zoo had asked us for documentation of every visit for years. We kept saying we'd sort it. BigChange sorted it. Branded job card, GPS-stamped photos, engineer sign-off — sent automatically. We've never had a compliance query since."</p><div class="testi-author">Director</div><div class="testi-role">Commercial Drainage & Reactive, North West</div></div>
+      <div class="testi-card"><div class="stars">★★★★★</div><p class="testi-quote">"The Jobscribe feature is the one I underestimated most. My lads' notes coming back professionally written without anyone touching them — that alone has saved hours in the office every week and our job cards look completely different to what they were."</p><div class="testi-author">Operations Manager</div><div class="testi-role">Reactive Field Services, UK</div></div>
+      <div class="testi-card"><div class="stars">★★★★★</div><p class="testi-quote">"I went on holiday for ten days for the first time in years. The office manager ran everything through BigChange. Not one call to me about job allocation or invoicing. The system runs the day-to-day. I run the business."</p><div class="testi-author">Owner</div><div class="testi-role">Drainage & Groundworks Contractor, UK</div></div>
+    </div>
+    <p style="margin-top:1.4rem;font-size:0.8rem;color:rgba(255,255,255,0.28);">BigChange is used by thousands of drainage, reactive, and groundworks businesses across the UK. 24/7 UK support in Leeds — answered under 60 seconds, every day of the year.</p>
+  </div>
+</section>
+
+<section id="cta" class="cta-section">
+  <div class="si">
+    <h2>Ready to take the next step?</h2>
+    <p>Edan is preparing the confirmed quote. In the meantime — use the pricing calculator above to run your own numbers, and share this page with anyone you're considering bringing into the business as an office manager. The system they'd use is what you're looking at.</p>
+    <a href="https://www.bigchange.com/demo" class="btn-white">Book the follow-up with Edan</a>
+    <p style="margin-top:1.2rem;font-size:0.78rem;color:rgba(255,255,255,0.45);">Team licences from £45 · Luke's dual licence free · Tracking included · QuickBooks export · Jobscribe + Just Ask + Job Ready · 24/7 Leeds support</p>
+  </div>
+</section>
+
+<script>
+var SEGS=[
+  {label:"Traceability & job cards",color:"#1d6ff0",light:"rgba(29,111,240,0.18)",title:"Traceability — branded job cards for Chester Zoo and Chester University",body:"Engineer completes worksheet on site. GPS-stamped before and after photos. Risk assessment signed and timestamped. Customer sign-off in four ways. Job card auto-populates a branded template with Urban Reactive's logo. Sent to the commercial client before the engineer leaves site. The traceability long-term clients need — without any extra work from the office.",points:["GPS and timestamp on every photo — to the second","Branded Word template — your logo, your layout","Customer sign-off: tablet, QR, SMS, or e-signature","Sent directly from BigChange — no manual attachment"]},
+  {label:"Jobscribe AI notes",color:"#7c3aed",light:"rgba(124,58,237,0.18)",title:"Jobscribe — engineer notes rewritten automatically",body:"Engineer types their notes on site — misspellings, shorthand, unprofessional language. Jobscribe rewrites it automatically into grammatically correct, professional prose. No office correction needed. What reaches Chester Zoo or Chester University looks like it was written by someone who cared. Luke's reaction on the call summed it up: 'Jesus, what's that supposed to mean?'",points:["AI rewrites notes automatically on submission","Grammatically correct — no office editing required","Before and after shown side by side in BigChange","Applies to all job types across all teams"]},
+  {label:"Forced RAMs & compliance",color:"#dc2626",light:"rgba(220,38,38,0.18)",title:"Forced compliance — RAMs before the job starts",body:"Cannot start the job until the risk assessment is completed and signed — timestamped to the second. Working at heights, confined space, commercial site access — all enforced before the job card opens. On commercial sites like Chester Zoo, this closes a compliance gap that currently relies entirely on trust and paper sign-in sheets.",points:["RAMs mandatory — job card locked until signed","Timestamped to the second — permanent record","Configurable per job type — different RAMs for different work","Commercial crew and reactive engineers both covered"]},
+  {label:"Per-client rate schedules",color:"#d97706",light:"rgba(217,119,6,0.18)",title:"Per-client rates — right price auto-applied on every job",body:"Jetting hourly for commercial. Fixed-price emergency domestic. Groundworks quoted lump sum. Rate schedules stored per client in the CRM. When a job is created for Chester Zoo, Chester Zoo's rates apply. Emergency callout fires the emergency rate. No looking up, no under-charging, no quoting from memory.",points:["Rates set per client — auto-apply on job creation","Fixed price, hourly rate, rate per mile — all supported","Client-specific VAT codes stored alongside rates","Groundworks lump-sum quotes raised from job financial tab"]},
+  {label:"QuickBooks export",color:"#059669",light:"rgba(5,150,105,0.18)",title:"QuickBooks — two-click export, no data risk",body:"BigChange raises the invoice. When ready, select QuickBooks format — BigChange generates a pre-formatted CSV that imports directly into QuickBooks in two clicks. Same reference codes, same line items. QuickBooks stays as the system of record. No live API that could cause data issues — just a controlled export when you want it, exactly as Luke described.",points:["QuickBooks-formatted CSV export — two clicks","Same nominal codes and references in both systems","QuickBooks stays the system of record — no live sync risk","Export by date range, client, or job type"]},
+  {label:"Vehicle tracking & ETAs",color:"#0891b2",light:"rgba(8,145,178,0.18)",title:"Vehicle tracking + ETA alerts — all included",body:"Hardwired tracking included as standard. Geofencing means engineers' on-site time starts automatically when the van enters the site boundary — accurate billing without anyone pressing start. ETA alert fires when the reactive engineer reaches a set distance from site — real Google Maps ETA sent to the client contact. No office call needed.",points:["Hardwired tracking — included in licence cost","Geofence entry auto-starts on-site time tracking","ETA alert fires at set distance — real Google Maps ETA","All vans tracked inside BigChange alongside the schedule"]},
+  {label:"Team grouping & diary",color:"#db2777",light:"rgba(219,39,119,0.18)",title:"Team grouping — commercial, reactive, groundworks separate",body:"Three work types, three scheduling views. Commercial crew of two on one licence. Two reactive singles on individual licences. Groundworks team of three on one licence. Filter the diary by team, view only who you need. Luke's dual licence covers field and back-office on one cost. Jobs allocated in BigChange — no more WhatsApp chains.",points:["Groups: commercial crew, reactive vans, groundworks","Filter diary to see only the team you need","Luke's dual licence: field app + back office on one cost","Job allocation in BigChange replaces WhatsApp"]},
+  {label:"Just Ask & Lightning AI",color:"#b45309",light:"rgba(180,83,9,0.18)",title:"Just Ask, Job Ready — the Lightning AI bundle",body:"Just Ask: ask any question in plain English, get the report from your own BigChange data instantly. Job Ready: before every job, auto-generates a site prep brief with previous visit history, known issues, and access codes. Luke already uses ChatGPT — Just Ask is ChatGPT but for your own operational data. Included in the Lightning bundle.",points:["Just Ask: plain English questions from live data","Job Ready: auto prep brief before every job","Digital Worker: formatted client document auto-produced","All included — no extra cost on top of the licence"]}
+];
+(function(){
+  var cx=210,cy=210,oR=185,iR=70,n=SEGS.length,active=-1;
+  var svg=document.getElementById('wheel'),det=document.getElementById('wdetail'),wt=document.getElementById('wt'),wb=document.getElementById('wb');
+  function xy(a,r){return[cx+r*Math.cos(a),cy+r*Math.sin(a)];}
+  function path(i,exp){
+    var g=0.03,s=(i/n)*2*Math.PI-Math.PI/2+g,e=((i+1)/n)*2*Math.PI-Math.PI/2-g,OR=exp?oR+12:oR,IR=exp?iR-8:iR;
+    var a=xy(s,OR),b=xy(e,OR),c=xy(e,IR),d=xy(s,IR);
+    return'M'+a[0]+' '+a[1]+' A'+OR+' '+OR+' 0 0 1 '+b[0]+' '+b[1]+' L'+c[0]+' '+c[1]+' A'+IR+' '+IR+' 0 0 0 '+d[0]+' '+d[1]+'Z';
+  }
+  function lpos(i){var m=((i+0.5)/n)*2*Math.PI-Math.PI/2,r=(oR+iR)/2+4;return[cx+r*Math.cos(m),cy+r*Math.sin(m)];}
+  function wrap(t,max){var ws=t.split(' '),ls=[],l='';ws.forEach(function(w){if((l+' '+w).trim().length>max&&l){ls.push(l.trim());l=w;}else l=(l+' '+w).trim();});if(l)ls.push(l);return ls;}
+  function el(tag,at){var e=document.createElementNS('http://www.w3.org/2000/svg',tag);Object.keys(at).forEach(function(k){e.setAttribute(k,at[k]);});return e;}
+  SEGS.forEach(function(seg,i){
+    var g=document.createElementNS('http://www.w3.org/2000/svg','g');g.style.cursor='pointer';
+    var p=el('path',{d:path(i,false),fill:seg.light,stroke:'rgba(255,255,255,0.07)','stroke-width':'1.5'});
+    p.id='s'+i;g.appendChild(p);
+    var lp=lpos(i),lines=wrap(seg.label,10),lh=12,sy=lp[1]-((lines.length-1)*lh)/2;
+    lines.forEach(function(line,li){
+      var t=el('text',{x:lp[0],y:sy+li*lh,'text-anchor':'middle','dominant-baseline':'middle','font-size':'10','font-weight':'700',fill:'rgba(255,255,255,0.9)'});
+      t.textContent=line;g.appendChild(t);
+    });
+    g.addEventListener('click',function(){
+      if(active===i){active=-1;p.setAttribute('fill',seg.light);p.setAttribute('d',path(i,false));p.removeAttribute('filter');wt.textContent='Click a segment to explore';wt.style.color='#7ab3f5';wb.textContent="BigChange replaces WhatsApp and paper for Urban Reactive — branded job cards with GPS-stamped photos, traceability for Chester Zoo and Chester University, Jobscribe AI note correction, per-client rate schedules, QuickBooks export, vehicle tracking, and a single source of truth that runs whether Luke is in the room or not.";var ul=det.querySelector('ul');if(ul)ul.remove();det.style.borderColor='rgba(255,255,255,0.09)';return;}
+      if(active>=0){var ps=SEGS[active],pp=document.getElementById('s'+active);pp.setAttribute('fill',ps.light);pp.setAttribute('d',path(active,false));pp.removeAttribute('filter');}
+      active=i;p.setAttribute('fill',seg.color);p.setAttribute('d',path(i,true));p.setAttribute('filter','url(#glow)');
+      wt.textContent=seg.title;wt.style.color=seg.color;wb.textContent=seg.body;
+      var oldUl=det.querySelector('ul');if(oldUl)oldUl.remove();
+      var ul=document.createElement('ul');ul.style.cssText='margin:0.5rem 0 0 1rem;padding:0;font-size:0.84rem;color:rgba(255,255,255,0.65);line-height:1.75;';
+      seg.points.forEach(function(pt){var li=document.createElement('li');li.textContent=pt;ul.appendChild(li);});
+      det.appendChild(ul);det.style.borderColor=seg.color;
+    });
+    svg.appendChild(g);
+  });
+  var c=el('circle',{cx:cx,cy:cy,r:iR-6,fill:'#1d6ff0'});svg.appendChild(c);
+  var t1=el('text',{x:cx,y:cy-10,'text-anchor':'middle','font-size':'13','font-weight':'800',fill:'#fff'});t1.textContent='BigChange';svg.appendChild(t1);
+  var t2=el('text',{x:cx,y:cy+9,'text-anchor':'middle','font-size':'9.5',fill:'rgba(255,255,255,0.55)'});t2.textContent='all-in-one platform';svg.appendChild(t2);
+})();
+
+function pCalc(){
+  var e=+document.getElementById('p-eng').value;
+  document.getElementById('p-eng-out').textContent=e;
+  document.getElementById('p-eng-label').textContent=e+' field licence'+(e!==1?'s':'')+' @ £45';
+  var ec=e*45,tot=ec+100;
+  document.getElementById('p-eng-cost').textContent='£'+ec+'/mo';
+  document.getElementById('p-total').textContent='~£'+tot.toLocaleString('en-GB')+'/mo';
+}
+pCalc();
+</script>
+</body>
+</html>
